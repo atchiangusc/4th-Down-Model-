@@ -1,0 +1,15 @@
+outcome,condition,effect
+4th-down conversion,runs: +10 mph wind,1.365
+4th-down conversion,runs: rain/snow,1.886
+4th-down conversion,passes: +10 mph wind,0.155
+4th-down conversion,passes: rain/snow,-6.311
+Coach go rate,+10 mph wind,0.888
+Coach go rate,rain/snow,-0.937
+Coach go rate,below 35F,2.381
+Field goal make rate,+10 mph wind,-2.078
+Field goal make rate,rain/snow,-3.599
+Field goal make rate,below 35F,-1.914
+EPA per dropback,+10 mph wind,-0.032
+EPA per dropback,rain/snow,-0.053
+EPA per run,+10 mph wind,0.002
+EPA per run,rain/snow,0.002

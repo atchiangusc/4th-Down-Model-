@@ -93,6 +93,28 @@ The calculator also shows the **break-even rate**: how likely a conversion has t
 - **I tried a version trained only on the first play of each drive,** to strip out the "this offense is on a roll" effect. Late in games there wasn't enough data, and that version was way too confident, so I didn't use it.
 - **I tested the calculator against the Python models.** All four match to within 0.0004 percentage points. The first version didn't match: rounding turned one tiny split value into zero and sent some plays down the wrong branch.
 
+## Does weather matter?
+I wanted to know if wind, rain, snow, or cold changes anything on 4th down. I looked at 1,794 outdoor games from 2016 to 2025: 143 had rain or snow, 204 had wind of 15+ mph, and 181 were below 35°F. Rain and snow come from each game's weather report (like "Rain Temp: 52° F, Wind: W 10 mph"). Every estimate below controls for distance and field position, and counts plays from the same game together since they share the same weather.
+
+| What I measured | Effect | Is it real? |
+|---|---|---|
+| Passing on every play (EPA per dropback) | -0.03 per 10 mph of wind, -0.05 in rain or snow | Yes (p < 0.001) |
+| Running on every play (EPA per run) | about zero | No effect |
+| Field goals | -2 points of make rate per 10 mph of wind, -4 in rain or snow | Yes (p = 0.01) |
+| 4th-down conversions | passes -6 points in rain or snow; wind about zero | Not enough plays to tell (p = 0.18) |
+| Coaches going for it | +1 point per 10 mph of wind, +2 below 35°F | Yes (p < 0.02) |
+
+![Weather and 4th-down conversion](outputs/weather_conversion.png)
+![Weather and field goals](outputs/weather_field_goals.png)
+
+**What I took away**
+1. **Bad weather hurts passing, not running.** Across 222k plays, wind and rain clearly lower passing efficiency, while runs don't change at all.
+2. **On 4th down, there aren't enough bad-weather plays to see it.** Passes in rain or snow converted about 6 points less often, which fits the pattern, but with only a few hundred plays it could be chance.
+3. **Coaches adjust.** They go for it a little more in wind and cold, when kicks and punts get less reliable. That's the right direction. The cold effect held up after controlling for time of season and team.
+4. **Raw numbers can fool you.** Long field goals in wind looked just as accurate as in calm weather, but those kicks are a small, hand-picked sample. Using every kick together shows a small real drop.
+
+Run it with `python src/weather_analysis.py`.
+
 ## What it can't do
 - **Teams mostly go for it when they like their chances.** That makes past conversion rates look a little better than a random attempt would be, so the model is probably somewhat too aggressive in a team's own territory.
 - **Some outcomes are simplified.** A conversion gains the average yards for that distance, a punt lands at the average spot, and kickoffs start at the 30. Anything within 1 point of win probability is labeled a close call.
@@ -109,6 +131,7 @@ src/win_prob.py         win probability, field goal, and punt models
 src/decision_model.py   coach models, the back-test, and the export for the calculator
 src/test_parity.js      checks the calculator against the Python models
 src/charts.py           makes the charts
+src/weather_analysis.py does weather affect 4th downs and field goals?
 docs/                   the calculator (index.html, engine.js, model files)
 outputs/                charts, results, and saved models
 ```
